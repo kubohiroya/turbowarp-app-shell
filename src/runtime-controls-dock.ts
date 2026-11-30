@@ -113,7 +113,7 @@ export function createRuntimeControlsDock(options: {
 [data-runtime-dock-panel] button:focus-visible {outline:3px solid var(--rdock-accent);outline-offset:1px}
 [data-runtime-dock-settings] label {display:flex;align-items:center;justify-content:space-between;gap:12px}
 [data-runtime-dock-settings] select {min-height:36px;padding:6px 10px;border:1px solid var(--rdock-border);border-radius:6px;background:var(--rdock-input);color:var(--rdock-fg)}
-[data-runtime-dock-settings] button[data-runtime-dock-settings-close] {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:6px;background:transparent;color:inherit}
+[data-runtime-dock-settings] button[data-runtime-dock-settings-close] {display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:inherit}
 [data-runtime-dock-settings] button[data-runtime-dock-settings-close]:hover {background:var(--rdock-hover)}
 `;
   const handle = document.createElement('button');

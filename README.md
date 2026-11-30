@@ -112,6 +112,14 @@ existing rendering while the mechanics move here:
 - `closeIconMetrics` scales the built-in close glyph with the stage instead of the 20px default.
 - A source choice can set `align: 'center'` for a label-only button.
 
+## Player screens and the editor's dialog rules
+
+TurboWarp Plus Editor gives its dialogs one shape: a header bar with a round ×, Esc does what × does, a backdrop click does nothing, and actions sit right-aligned with cancel on the left. These primitives run on the player's stage, so they follow those rules only where they fit:
+
+- The source chooser keeps its stage-scaled look and has no ×: it is the screen the player starts from, so there is nothing behind it to return to. Its backdrop does not close it.
+- The runtime message keeps its tone colours, which carry the severity. It has no ×; the app that shows it also clears it. It is an `alertdialog` named by its title and described by its text, and its action carries `data-dialog-action="confirm"`.
+- The Dock settings is a popover anchored to the Dock, not a modal. Its × is round and icon-only with a translated name, and Esc closes it.
+
 ## Development
 
 ```bash
