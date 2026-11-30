@@ -129,4 +129,16 @@ describe('standalone controls Dock', () => {
     expect(settings.hidden).toBe(false); close.click();
     expect(settings.hidden).toBe(true); expect(document.activeElement).toBe(gear);
   });
+  it('draws the settings X round and closes the settings on Esc', () => {
+    const document = new FakeDocument(); const dock = createRuntimeControlsDock({document: asDocument(document)});
+    dock.stageControls.addButton({id: 'a', label: 'A', onClick() {}}).update({visible: true});
+    const root = document.body.children[0]!;
+    const css = root.children.find(child => child.tagName === 'style')!.textContent;
+    expect(css).toMatch(/button\[data-runtime-dock-settings-close\] \{[^}]*border-radius:50%/u);
+    const settings = find(root, 'data-runtime-dock-settings')!;
+    const gear = find(root, 'aria-label', 'Dockの設定')!; gear.click();
+    expect(settings.hidden).toBe(false);
+    document.dispatchEvent(Object.assign(new Event('keydown'), {key: 'Escape'}));
+    expect(settings.hidden).toBe(true); expect(document.activeElement).toBe(gear);
+  });
 });

@@ -158,9 +158,36 @@ describe('createRuntimeMessageIndicator', () => {
     const panel = (indicator.element as unknown as {children: unknown[]}).children[0] as {
       children: unknown[];
     };
-    const button = panel.children[3] as {click(): void};
+    const button = panel.children[3] as {click(): void; getAttribute(name: string): string | null};
+    expect(button.getAttribute('data-dialog-action')).toBe('confirm');
     button.click();
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('names the message by its title and describes it by its text', () => {
+    const document = fakeDocument();
+    const mount = fakeElement('div') as unknown as HTMLElement;
+    const indicator = createRuntimeMessageIndicator({
+      document,
+      mount,
+      initialLocale: 'ja',
+      locales: {
+        en: {title: 'Runtime error'},
+        ja: {title: '実行エラー'}
+      }
+    });
+    indicator.show({message: 'failed'});
+    const root = indicator.element as unknown as {
+      getAttribute(name: string): string | null;
+      children: Array<{children: Array<{getAttribute(name: string): string | null; textContent: string}>}>;
+    };
+    const [heading, message] = root.children[0]!.children;
+    expect(root.getAttribute('role')).toBe('alertdialog');
+    expect(root.getAttribute('aria-modal')).toBe('true');
+    expect(root.getAttribute('aria-labelledby')).toBe(heading!.getAttribute('id'));
+    expect(root.getAttribute('aria-describedby')).toBe(message!.getAttribute('id'));
+    expect(heading!.textContent).toBe('実行エラー');
+    expect(message!.textContent).toBe('failed');
   });
 });
 

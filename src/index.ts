@@ -1314,6 +1314,16 @@ function palette(tone: 'error' | 'warning' | 'info') {
   return {background: 'rgba(20,0,0,.72)', panel: '#fff4f4', border: '#b00020', text: '#5c0011'};
 }
 
+let nextRuntimeMessageId = 0;
+
+/**
+ * A message over the player's stage.
+ *
+ * It keeps its own look rather than the editor's modal: the tone colours carry the severity, and
+ * the sizes suit a stage that may be embedded or full screen. It has no × because the app that
+ * shows it also clears it once the state it reports has passed; the optional action is its only
+ * control, right-aligned and marked `data-dialog-action="confirm"` like the editor's dialogs.
+ */
 export function createRuntimeMessageIndicator(options: RuntimeMessageIndicatorOptions) {
   if (!isRecord(options)) throw new TypeError('Runtime message indicator options must be an object.');
   const document = requireDocument(options.document);
@@ -1336,11 +1346,18 @@ export function createRuntimeMessageIndicator(options: RuntimeMessageIndicatorOp
   details.style.cssText = 'display:none;margin:14px 0 0;padding:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#fff;border:1px solid currentColor;border-radius:5px;font:13px/1.5 monospace;';
   actionButton.style.cssText = `display:none;align-self:flex-end;margin-top:18px;min-height:40px;padding:8px 16px;border:0;border-radius:6px;background:${colors.border};color:#fff;font:700 15px/1.4 sans-serif;cursor:pointer;`;
 
+  const messageId = `turbowarp-app-shell-message-${++nextRuntimeMessageId}`;
   root.setAttribute('data-turbowarp-app-shell-message', 'true');
   root.setAttribute('role', 'alertdialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-labelledby', `${messageId}-title`);
+  root.setAttribute('aria-describedby', `${messageId}-message`);
+  heading.setAttribute('id', `${messageId}-title`);
+  message.setAttribute('id', `${messageId}-message`);
   root.setAttribute('aria-live', options.tone === 'info' ? 'polite' : 'assertive');
   heading.textContent = locales[locale].title;
   actionButton.type = 'button';
+  actionButton.setAttribute('data-dialog-action', 'confirm');
   actionButton.textContent = locales[locale].actionLabel ?? '';
 
   if (options.action !== undefined) {
