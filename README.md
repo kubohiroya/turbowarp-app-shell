@@ -21,6 +21,7 @@ It owns mechanics such as stage overlays, locale-aware labels, and disposable co
 - `createAppShellLoadingPresenter`: startup/runtime loading overlay with optional backdrop, animation frames, label, and determinate or indeterminate progress.
 - `createAppShellSourceChooser`: generic source-choice dialog where the consuming app owns choices, validation, and picker policy.
 - `createRuntimeMessageIndicator`: app-neutral runtime message overlay.
+- `getRuntimeControlsDock` / `createRuntimeControlsDock`: a shared controls Dock for standalone HTML players that have no Editor toolbar. See [Shared controls Dock for standalone HTML](#shared-controls-dock-for-standalone-html).
 
 ## Examples
 
@@ -173,3 +174,15 @@ confirm a release against the registry rather than against that summary:
 ```bash
 npm view @kubohiroya/turbowarp-app-shell versions
 ```
+
+## Shared controls Dock for standalone HTML
+
+`getRuntimeControlsDock({document, locale: 'en', storageKey})` provides a shared Dock to HTML players that have no Editor toolbar. `locale` and `storageKey` are optional. Register a button with `stageControls.addButton({id, label, icon, text, onClick})`, then call `update({visible: true})` on its handle to show its entry. A newly added button is hidden.
+
+The Dock starts at the bottom with auto-hide on. Its settings let the user move it to the top, bottom, left or right and turn auto-hide on or off. The choice is kept in localStorage (under `turbowarp.runtime-controls-dock.v1` unless `storageKey` says otherwise) where it is available, and the Dock still works for the life of the page where it is not. Pointer, touch and keyboard bring a hidden Dock back, and it stays shown while a button's `expanded` is true.
+
+On the handle, `update({label, text, visible, expanded})` changes the button, `focus()` returns focus after an action, and `dispose()` removes the button. The optional `placePanel(element)` gives a settings panel for the standalone HTML the shared look and placement; a panel is built from three parts: header, body and footer. `dock.placePanel(element)`, for the outer host only, places an element without changing its look.
+
+The Dock is shared through a key on the `document`, so extensions that are bundled separately still get one Dock. If one page holds several players, namespace the button ids per user. To show a button next to the Editor's afterStopButton, use the Editor's own API; this Dock is not created there.
+
+This API is available from 0.3.0. Update the dependency version and lockfile on the consuming side.
