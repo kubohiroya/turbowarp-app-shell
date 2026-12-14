@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.6.4
+
+- Node.js 22.18.0 以降で使えるようにした（`engines.node` を `^22.18.0 || >=24` に広げ、CI に Node.js 22.18.0 のジョブを追加）。API と実行時の動作は変わらない。切り戻しは `@kubohiroya/turbowarp-app-shell@0.6.3` に固定。
+
 ## 0.6.2
 
 - 実行時メッセージを、見出しで名付け本文で説明する `alertdialog` にする（`aria-modal`・`aria-labelledby`・`aria-describedby`）。操作ボタンに `data-dialog-action="confirm"` を付け、エディターのダイアログと同じ目印にする。見た目はプレイヤーの画面向けの色と大きさのまま保つ。
